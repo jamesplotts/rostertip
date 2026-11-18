@@ -7,7 +7,7 @@ A Railroader mod for the 0.6 "Maintenance of Way" built-in mod loader. Hover an 
 - The engine's whole train is drawn as a row of car icons, styled like Map Enhancer's map: the game's locomotive icon for engines, and an outlined box for each car, colored by where it's going. A train of more than 24 cars is drawn instead as rows of small pips, the game's own tiles from the train display under an engine's name, still colored by destination.
 - Under the icons, the callout lists:
   - the engine's model and train;
-  - for an engine in AE Waypoint mode, its ETA (game time) and the distance left: `ETA: 14:32, 2.3 mi to waypoint`. The ETA uses the train's speed averaged over about 20 seconds, shows `∞` when the AE speed is set to 0 and `--:--` when the train is stopped. In multiplayer only the host has it;
+  - its ETA: for an engine in AE Waypoint mode, the arrival time (game time) and the distance left, `ETA: 14:32, 2.3 mi to waypoint`; otherwise `ETA: No Waypoint Set`. The ETA uses the train's speed averaged over about 20 seconds, shows `∞` when the AE speed is set to 0 and `--:--` when the train is stopped. In multiplayer only the host has it;
   - its fuel and water (from its tender for a steam engine);
   - the train's cars, tons and length, and how many cars are loaded and empty;
   - the steepest grade the train's engines can pull it up at 10 mph. That grade uses the same rating as the game's own tonnage chart (3 lb/ton rolling resistance, 20 lb/ton per 1% of grade, and a 15° curve);
