@@ -41,6 +41,11 @@ Debug builds go to `Documents\Railroader\ModDev\RosterTip`, which the game loads
 - The callout is a copy of the Tab tag's callout prefab (only its look: the Tab tags themselves aren't touched), drawn on the game's tooltip canvas. If that prefab ever goes missing, the mod falls back to the game's plain tooltip callout.
 - The patched method isn't part of the supported modding API. If a game update changes it, RosterTip logs `patching failed, mod inactive` in Player.log and leaves the game alone.
 
+## Changes
+
+- **0.1.1:** an engine running to an AE waypoint gets an ETA line in its callout, with the distance left.
+- **0.1.0:** first release.
+
 ## License
 
 MIT. Harmony (`0Harmony.dll`) is MIT-licensed, by Andreas Pardeike; its license is in `LICENSE-Harmony.txt`.
