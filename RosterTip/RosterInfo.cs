@@ -27,6 +27,9 @@ namespace RosterTip
                 lines.Add(model.NoParse());
             if (car.TryGetTrainName(out string trainName))
                 lines.Add(trainName);
+            string eta = WaypointEta.Line(car as BaseLocomotive);
+            if (eta.Length > 0)
+                lines.Add(eta);
             // Fuel and water: the engine's own (a diesel's fuel, a tank engine's water), then its tender's.
             AddLoads(lines, car);
             Car tender = Consist.Partner(car);

@@ -1,4 +1,5 @@
 using Railroader.Modding;
+using UnityEngine;
 
 namespace RosterTip
 {
@@ -7,6 +8,8 @@ namespace RosterTip
     public sealed class ModEntry : IModEntryPoint, IWorldLifecycle
     {
         internal static IModLogger Log;
+
+        private static GameObject _sampler;
 
         public void OnModLoad(IModContext context)
         {
@@ -20,17 +23,23 @@ namespace RosterTip
             RosterTooltip.Shutdown();
             RosterHover.RemoveAll();
             ConsistStrip.ReleaseSprite();
+            OnWorldUnload();
             Patcher.Unpatch();
             Log = null;
         }
 
         public void OnWorldLoad()
         {
+            if (_sampler == null)
+                _sampler = new GameObject("RosterTip ETA", typeof(EtaSampler));
         }
 
         public void OnWorldUnload()
         {
             RosterTooltip.Shutdown();
+            if (_sampler != null)
+                Object.Destroy(_sampler);
+            _sampler = null;
         }
     }
 }
