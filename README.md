@@ -1,6 +1,7 @@
 # RosterTip
 
 Source: https://github.com/jamesplotts/rostertip
+Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=rostertip
 
 A Railroader mod for the 0.6 "Maintenance of Way" built-in mod loader. Hover an engine in the **Engine Roster** to see its whole train at a glance.
 
