@@ -31,7 +31,7 @@
     <Message Importance="high" Text="RosterTip deployed to $(ModDevDir)" />
   </Target>
 
-  <!-- Release: bin/RosterTip/ plus bin/RosterTip_<version>.zip for Nexus/GitHub. -->
+  <!-- Release: bin/RosterTip/ plus bin/RosterTip_<version>.zip for GitHub Releases. -->
   <Target Name="PackageRelease" AfterTargets="RenderManifest" Condition="'$(Configuration)' == 'Release'">
     <PropertyGroup>
       <PackRoot>$(MSBuildThisFileDirectory)bin/</PackRoot>
