@@ -3,6 +3,7 @@
 **Download:** [railroadermods.com/mod/rostertip](https://railroadermods.com/mod/rostertip) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
 
 Source: https://github.com/jamesplotts/rostertip
+
 A Railroader mod for the 0.6 "Maintenance of Way" built-in mod loader. Hover an engine in the **Engine Roster** to see its whole train at a glance.
 
 - The engine's whole train is drawn as a row of car icons, styled like Map Enhancer's map: the game's locomotive icon for engines, and an outlined box for each car, colored by where it's going. A train of more than 24 cars is drawn instead as rows of small pips, the game's own tiles from the train display under an engine's name, still colored by destination.
