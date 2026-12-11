@@ -3,6 +3,7 @@
   "version": "__VERSION__",
   "name": "RosterTip",
   "author": "jamesplotts",
+  "url": "https://github.com/jamesplotts/rostertip",
   "description": "Hover an engine in the Engine Roster to see its whole train as a row of car icons colored by destination, with its fuel and water, cars, tons, length, loaded and empty cars, where they're going, and the steepest grade it can pull.",
   "assemblies": ["RosterTip.dll"],
   "dependencies": {

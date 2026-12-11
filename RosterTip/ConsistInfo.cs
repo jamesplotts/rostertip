@@ -1,8 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using Core;
+using Game.Mow;
+using Helpers;
+using KeyValue.Runtime;
 using Model;
 using Model.Ops;
+using Model.Ops.Definition;
 using Model.Physics;
 using UnityEngine;
 
@@ -32,6 +36,9 @@ namespace RosterTip
                 lines.Add($"{loaded} loaded, {freight.Count - loaded} empty");
             }
 
+            lines.AddRange(PassengerLines(cars));
+            lines.AddRange(MowLines(cars));
+
             string grade = MaxGradeText(cars, weightLbs);
             if (grade != null)
                 lines.Add(grade);
@@ -58,6 +65,59 @@ namespace RosterTip
             if (grade < 0f)
                 return $"<color=#FF6A5C>Over tonnage even on level track</color>";
             return $"Max grade {grade:0.0}% at {RatingMph:0} mph";
+        }
+
+        // A maintenance-of-way train: an engine with a work car whose MOW is enabled. Shows the work
+        // car's status and the class it maintains track to, as the car's MOW tab does. The game's
+        // accessor for these settings is internal, so this reads the same "mow" properties.
+        private static List<string> MowLines(List<Car> cars)
+        {
+            var lines = new List<string>();
+            if (!cars.Any(c => c.IsLocomotive))
+                return lines;
+            Car work = cars.Where(WorkCar.IsWorkCar).FirstOrDefault(c => new KeyValueProperties(c.KeyValueObject, "mow")["enabled"].BoolValue);
+            if (work == null)
+                return lines;
+            var mow = new KeyValueProperties(work.KeyValueObject, "mow");
+            string status = mow["status"].StringValue;
+            int workCars = cars.Count(WorkCar.IsWorkCar);
+            lines.Add($"<color=#F2C14E>MOW</color>{(workCars > 1 ? $" ({workCars} work cars)" : "")}: {(string.IsNullOrEmpty(status) ? "enabled" : status)}");
+            int trackClass = Mathf.Clamp(mow["maintainToClass"].IntValueOrDefault(3), 1, 5);
+            lines.Add($"Maintaining to Class {trackClass}{(mow["sameRoute"].BoolValue ? ", same route only" : "")}");
+            return lines;
+        }
+
+        // Coaches and baggage/mail cars: passengers aboard, then whatever else they carry (baggage,
+        // mail, express from mods that load them), totalled by load.
+        private static List<string> PassengerLines(List<Car> cars)
+        {
+            List<string> lines = new List<string>();
+            List<Car> head = cars.Where(c => c.IsPassengerCar() || c.CarType.IsCoach || c.CarType.IsBaggage).ToList();
+            if (head.Count == 0)
+                return lines;
+            List<Car> coaches = head.Where(c => c.IsPassengerCar()).ToList();
+            if (coaches.Count > 0)
+            {
+                int aboard = coaches.Sum(c => (c.GetPassengerMarker() ?? PassengerMarker.Empty()).TotalPassengers);
+                lines.Add(aboard.Pluralize("passenger"));
+            }
+            Dictionary<string, float> byLoad = new Dictionary<string, float>();
+            foreach (Car car in head)
+            {
+                for (int i = 0; i < car.Definition.LoadSlots.Count; i++)
+                {
+                    CarLoadInfo? info = car.GetLoadInfo(i);
+                    if (!info.HasValue || info.Value.Quantity <= 0f || info.Value.LoadId == "rr/passengers")
+                        continue;
+                    byLoad[info.Value.LoadId] = byLoad.TryGetValue(info.Value.LoadId, out float q) ? q + info.Value.Quantity : info.Value.Quantity;
+                }
+            }
+            foreach (KeyValuePair<string, float> kv in byLoad.OrderBy(kv => kv.Key))
+            {
+                Load load = CarLoadLibrary.GetLoad(kv.Key);
+                lines.Add(load != null ? load.QuantityString(kv.Value) : $"{kv.Value:0} {kv.Key}");
+            }
+            return lines;
         }
 
         private static bool IsLoaded(Car car)

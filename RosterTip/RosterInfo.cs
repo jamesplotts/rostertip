@@ -30,6 +30,9 @@ namespace RosterTip
             string eta = WaypointEta.Line(car as BaseLocomotive);
             if (eta.Length > 0)
                 lines.Add(eta);
+            string repair = RepairStatus.Line(car);
+            if (repair.Length > 0)
+                lines.Add(repair);
             // Fuel and water: the engine's own (a diesel's fuel, a tank engine's water), then its tender's.
             AddLoads(lines, car);
             Car tender = Consist.Partner(car);
