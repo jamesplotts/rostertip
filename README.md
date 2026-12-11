@@ -1,5 +1,7 @@
 # RosterTip
 
+**Download:** [railroadermods.com/mod/rostertip](https://railroadermods.com/mod/rostertip) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
+
 Source: https://github.com/jamesplotts/rostertip
 Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=rostertip
 
